@@ -1,0 +1,25 @@
+CREATE TABLE exams (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  date TIMESTAMP,
+  sheet_versions JSONB
+);
+
+CREATE TABLE students (
+  id SERIAL PRIMARY KEY,
+  student_identifier TEXT,
+  metadata JSONB
+);
+
+CREATE TABLE results (
+  id SERIAL PRIMARY KEY,
+  exam_id INT REFERENCES exams(id),
+  student_id INT REFERENCES students(id),
+  set_name TEXT,
+  subject_scores JSONB, -- {"Python":18, "Statistics":17,...}
+  total_score INT,
+  confidence FLOAT,
+  flagged BOOLEAN DEFAULT FALSE,
+  audit_json JSONB, -- overlay paths, raw extracted answers, etc.
+  created_at TIMESTAMP DEFAULT now()
+);
